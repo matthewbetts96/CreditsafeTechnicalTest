@@ -1,0 +1,16 @@
+[tool.poetry]
+name = "m2-job-runner"
+version = "0.1.0"
+description = "Lambda for dispatching ECS tasks to process S3 files"
+authors = ["Internal Dev <dev@example.com>"]
+packages = [{ include = "job_runner", from = "src" }]
+
+[tool.poetry.dependencies]
+### ISSUE: Declares Python 3.8 but code uses 3.9+/3.10+ typing syntax
+python = "^3.8"
+boto3 = "^1.34.0"
+aws-lambda-powertools = "^2.36.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+mypy = "^1.11.0"
